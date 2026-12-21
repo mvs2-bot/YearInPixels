@@ -17,7 +17,7 @@ Sprache in UI, Kommentaren und Commits: Deutsch. Ausführliche Beschreibung: `RE
 | --- | --- |
 | `index.html` | komplette App: CSS (`<style>`, kompakt geschrieben), Markup, Logik |
 | `sw.js` | Service Worker |
-| `shared/ios-nav.js` | **Kopie** aus `mvs2-bot.github.io/shared/` – nur dort ändern, dann kopieren |
+| `/shared/ios-nav.js` | zentral aus `mvs2-bot.github.io/shared/` geladen (keine Kopie mehr, im SW-Cache); nur dort ändern |
 | `manifest.json`, `icon.svg`, `icon.png`, `apple-touch-icon.png`, `icons/` | PWA |
 | `README.md`, `PRODUCT.md` | Beschreibung, Entscheidungen |
 
