@@ -70,6 +70,7 @@ h2,h3,h4,p{margin:0}
 .bar .logo{width:36px;height:36px;flex:none;border-radius:9px;display:block}
 .bar h1{flex:1;min-width:0;margin:0;font:30px/36px var(--bubble);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-text-stroke:.8px var(--line);paint-order:stroke fill}
 .bar h1 .y{color:var(--k14)}.bar h1 .i{color:var(--k04)}.bar h1 .p{color:var(--k03)}
+.dark .bar h1 .y{color:var(--k12)}.dark .bar h1 .i{color:var(--k18)}.dark .bar h1 .p{color:var(--k07)}  /* dunkel: hellere Töne, sonst kaum lesbar */
 .acts{display:flex;gap:8px;align-items:center;flex:none}
 .icon-btn{position:relative;width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
 
@@ -127,7 +128,7 @@ h2,h3,h4,p{margin:0}
   #pR{padding-left:56px;padding-top:30px}
   .ribbon{right:6px;left:auto}
   #pL .ribbon{display:none}
-  .spread.one #pL .ribbon{display:block;left:auto;right:40px}
+  .spread.one #pL .ribbon{display:none}  /* läge sonst über der Jahreslinie */
 }
 
 /* Collage-Titel + Doodle */
@@ -155,6 +156,7 @@ h2,h3,h4,p{margin:0}
 .chips button svg *{fill:none;stroke:#1f1c18;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .chips button svg .f{fill:rgba(255,255,255,.55)}
 
+@media (min-width:1024px) and (max-width:1599.98px){.chips{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}  /* 8 Ebenen = 4 + 4 statt 7 + 1 */
 .chips button.lg{font-size:13px;letter-spacing:-.2px}  /* lange Namen (Kopfschmerzen) passen so in die Kachel */
 .chips button[aria-pressed="true"]{opacity:1;transform:rotate(var(--r,0deg)) translateY(-2px)}
 .chips button[aria-pressed="true"]::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:3px;background:#1f1c18;border-radius:2px}
@@ -208,7 +210,7 @@ h2,h3,h4,p{margin:0}
   background-position:0 0,0 15px;background-attachment:local;
   box-shadow:0 -10px 30px rgba(0,0,0,.35);transition:transform .2s ease;max-height:78%;overflow:auto}
 .card::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:1.5px solid var(--k17);opacity:.5}
-.card.off{transform:translateY(110%)}
+.card.off{transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}  /* zu = nicht im Tab-Pfad */
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 .card .tp{position:absolute;left:50%;top:-10px;width:96px;height:22px;margin-left:-48px;background:var(--tape-b);opacity:.9;transform:rotate(-3deg)}
 .card h3{margin:0 44px 0 34px;font:24px/30px var(--bubble)}
@@ -237,6 +239,7 @@ h2,h3,h4,p{margin:0}
 @media (max-width:420px){.row{grid-template-columns:20px 74px minmax(0,1fr);font-size:18px}.pips{display:none}}
 .empty{margin:0 0 0 34px;color:var(--ink-2)}
 @media (min-width:1024px){
+  .card,.card.off{visibility:visible}
   .card{position:relative!important;left:auto;right:auto;bottom:auto;transform:rotate(.6deg)!important;margin:30px 10px 0 0;max-height:none;box-shadow:3px 4px 0 var(--edge),6px 10px 18px rgba(0,0,0,.18);z-index:1}
   .card .close{display:none}.scrim{display:none!important}
 }
@@ -247,7 +250,8 @@ h2.hd small{font:16px var(--hand);color:var(--ink-2)}
 .sec{margin-top:26px}
 .kpis{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
 @media (min-width:700px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1024px){.kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media (min-width:1024px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1600px){.kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 .kpi{position:relative;padding:12px 12px 10px;color:#1f1c18;background:var(--kb);box-shadow:2px 3px 0 rgba(0,0,0,.18);transform:rotate(var(--r,0deg));min-width:0}
 .kpi .doodle{width:30px;height:30px;position:absolute;right:8px;top:8px}
 .kpi .doodle *{stroke:#1f1c18}
@@ -271,9 +275,9 @@ h2.hd small{font:16px var(--hand);color:var(--ink-2)}
 .cols .pv{position:absolute;left:50%;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
 .labs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;text-align:center;font-size:15px;margin-top:3px}
 .keyl{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--ink-2);margin-top:8px;align-items:center}
-.keyl i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);vertical-align:-2px;margin-right:5px;background:var(--k12)}
+.keyl i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);vertical-align:-2px;margin-right:5px;background:linear-gradient(var(--k14),var(--k01),var(--k04))}
 .keyl .dt{width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
-.yoy{display:grid;gap:4px}
+.yoy{display:grid;gap:4px;max-width:620px}
 .yoy .r{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 54px;gap:8px;font-size:17px;padding:5px 0;border-bottom:1.5px dashed var(--edge);align-items:center}
 .yoy .r.h{font-size:14px;color:var(--ink-2);border-bottom:1.8px solid var(--line)}
 .yoy .r span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
@@ -607,6 +611,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         <div id="v-eb" hidden>
           <h2 class="hd">Ebenen</h2>
           <div class="bujo" id="list"></div>
+          <p class="hint" id="ebmsg" role="status" hidden>Mindestens eine Ebene bleibt sichtbar.</p>
           <p class="key">✕ = wird angezeigt · Pfeile = Reihenfolge · Farbstreifen = Verlauf gut bis schlecht</p>
           <p class="missing" id="missing"></p>
           <div class="set" id="cutset"><label for="cut">Tagesgrenze für PegelTracker</label>
@@ -739,7 +744,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
     travel:'<path class="f" style="--df:var(--k19)" d="M6 26l12-2 8-14 4 1-4 12 12-1 4-5 3 1-3 8 3 8-3 1-4-5-12-1 4 12-4 1-8-14-12-2z"/>'
   };
   var SEVEN=[['--k14','0'],['--k12','1–2'],['--k01','3–4'],['--k02','5–6'],['--k03','7–8'],['--k04','9–10'],['--k05','> 10']];
-  var TRAVEL_COLORS=['--k19','--k02','--k16','--k13','--k20','--k08'];
+  var TRAVEL_COLORS=['--k19','--k02','--k16','--k13','--k20','--k08','--k14','--k17','--k09','--k12'];
   var LAYERS=[
     {id:'mood',name:'Stimmung',col:'STIMMUNG',src:'DailyMind',steps:[['--k14','strahlend'],['--k12','gut'],['--k01','okay'],['--k03','trüb'],['--k04','schwer']]},
     {id:'energy',name:'Energie',col:'ENERGIE',src:'DailyMind',steps:[['--k14','voller Energie'],['--k12','hoch'],['--k01','mittel'],['--k03','niedrig'],['--k04','sehr niedrig']]},
@@ -756,7 +761,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
   var state={year:CURY,layer:'mood',sel:null,order:IDS.slice(),on:{},view:'jahr',cutoff:6};
   IDS.forEach(function(id){state.on[id]=1});
   var D={dm:{},ml:{},drinks:[],trips:[]}, PG={}, FIRST={}, memo={}, AV={};
-  var onSettings=function(){}, uiKey=null;
+  var onSettings=function(){}, uiKey=null, SRC={};
 
   function L(id){for(var i=0;i<LAYERS.length;i++) if(LAYERS[i].id===id) return LAYERS[i];}
   function dim(y,m){return new Date(y,m+1,0).getDate()}
@@ -776,8 +781,9 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
     });
     memo={}; AV={};
   }
-  function yearTrips(y){var a=y+'-01-01', b=y+'-12-31';
-    return D.trips.filter(function(t){return t.start&&t.start<=b&&(t.end||t.start)>=a}).sort(function(p,q){return p.start<q.start?-1:1});}
+  function yearTrips(y){var a=y+'-01-01', b=y+'-12-31', td=iso(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());
+    // nur Reisen, die schon begonnen haben (künftige hätten 0 Tage)
+    return D.trips.filter(function(t){return t.start&&t.start<=b&&t.start<=td&&(t.end||t.start)>=a}).sort(function(p,q){return p.start<q.start?-1:1});}
   function syncTravel(){L('travel').steps=yearTrips(state.year).map(function(t,i){return [TRAVEL_COLORS[i%TRAVEL_COLORS.length],t.title]});}
   function val(id,y,m,d){var key=id+y+'-'+m+'-'+d; if(key in memo) return memo[key]; return memo[key]=calc(id,y,m,d);}
   function calc(id,y,m,d){
@@ -855,6 +861,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
     $('collage').innerHTML=collage(l.col);
     $('doodle').innerHTML=DOO[l.id];
     $('src').textContent='aus '+(SOURCES[l.src].label||l.src)+(l.src2?' + '+l.src2:'')+(l.unit?' · '+l.unit:'');
+    $('chips').style.setProperty('--cols',V.length>7?Math.ceil(V.length/2):Math.max(V.length,4));
     $('chips').innerHTML=V.map(function(id,i){
       return '<button type="button" data-l="'+id+'" aria-pressed="'+(id===state.layer)+'" style="--tb:var('+TAPES[i%7]+');--r:'+((i%3)-1)*1.2+'deg"'+(L(id).name.length>10?' class="lg"':'')+'><svg viewBox="0 0 48 48" aria-hidden="true">'+DOO[id]+'</svg>'+L(id).name+'</button>'}).join('');
     $('swipehint').hidden=V.length<2;
@@ -898,9 +905,10 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
   }
   var lastFocus=null;
   function openCard(m,d){state.sel=[m,d]; renderJahr(); $('card').classList.remove('off');
-    if(innerWidth<1024){lastFocus=document.activeElement; $('scrim').hidden=false; $('close').focus();}}
+    if(innerWidth<1024){lastFocus=true; $('scrim').hidden=false; $('close').focus();}}
   function closeCard(){var was=!$('card').classList.contains('off'); $('card').classList.add('off'); $('scrim').hidden=true;
-    if(was&&lastFocus&&innerWidth<1024){lastFocus.focus(); lastFocus=null;}}
+    // Raster wird beim Öffnen neu gezeichnet: Fokus auf den gerade gewählten Pixel, nicht auf ein altes Element
+    if(was&&lastFocus&&innerWidth<1024&&state.sel){var n=$('grid').querySelector('[data-m="'+state.sel[0]+'"][data-d="'+state.sel[1]+'"]'); if(n) n.focus();} lastFocus=null;}
   function stepDay(n){if(!state.sel) return; var t=new Date(state.year,state.sel[0],state.sel[1]+n); if(t.getFullYear()!==state.year||t>TODAY) return; state.sel=[t.getMonth(),t.getDate()]; renderJahr();}
   /* ---------- Übersicht: Analysen ---------- */
   var SCORE=[5,4,3,2,1];
@@ -920,25 +928,27 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
   function avg(a){return a[1]?a[0]/a[1]:0}
   function f1(x){return x.toFixed(1).replace('.',',')}
   function pct(a,b){return b?Math.round(a/b*100):0}
-  function arrow(cur,old,higherGood,fmt){if(old===null||old===undefined) return ''; var dlt=cur-old; if(Math.abs(dlt)<0.05) return '= wie Vorjahr';
+  function arrow(cur,old,higherGood,fmt){if(old===null||old===undefined) return ''; var dlt=Math.round((cur-old)*10)/10; if(fmt(Math.abs(dlt))===fmt(0)) return '= wie Vorjahr';
     var good=higherGood?dlt>0:dlt<0; return '<b class="'+(good?'up':'dn')+'">'+(dlt>0?'↑ ':'↓ ')+fmt(Math.abs(dlt))+'</b> ggü. Vorjahr';}
   function scoreColor(id,sc){var l=L(id),i=Math.max(0,Math.min(l.steps.length-1,Math.round(5-sc))); return 'var('+l.steps[i][0]+')';}
-  function hbar(label,value,max,color,txt){return '<div class="hb"><span>'+label+'</span><span class="tr wob"><span class="fill" style="width:'+Math.max(2,value/max*100)+'%;--f:'+color+'"></span></span><b>'+txt+'</b></div>';}
+  function hbar(label,value,max,color,txt){return '<div class="hb"><span>'+label+'</span><span class="tr wob"><span class="fill" style="width:'+(value>0?Math.min(100,Math.max(2,value/max*100)):0)+'%;--f:'+color+'"></span></span><b>'+txt+'</b></div>';}
 
   function renderOv(){
     var y=state.year, V=vis();
     if(!V.length){$('v-ov').innerHTML='<div class="nodata"><h2 class="hd">Noch nichts zu sehen</h2><p>Sobald du DailyMind, den KopfschmerzTracker, den PegelTracker oder TravelBase nutzt, erscheinen hier Auswertungen.</p></div>';return;}
     var s=stats(y), py=y-1>=MINY?stats(y-1):null; syncTravel();
+    // Vorjahreswert je Kennzahl nur, wenn das Vorjahr dafür Einträge hat (sonst „↑ 3,0“ gegen 0)
+    var P=function(n,v){return py&&n?v:null}, pTrav=py&&D.trips.some(function(t){return t.start&&t.start<=(y-1)+'-12-31'});
     var am=avg(s.mood),ae=avg(s.energy),dry=pct(s.dry,s.alcN),sf=pct(s.sf,s.smN),caf=Math.round(avg(s.caf));
     var K=[
-      {id:'mood',n:f1(am),u:'/ 5',l:'Ø Stimmung',c:arrow(am,py&&avg(py.mood),true,f1),b:'--k11'},
-      {id:'energy',n:f1(ae),u:'/ 5',l:'Ø Energie',c:arrow(ae,py&&avg(py.energy),true,f1),b:'--k07'},
-      {id:'alcohol',n:dry,u:'%',l:'trockene Tage',c:arrow(dry,py&&pct(py.dry,py.alcN),true,function(x){return Math.round(x)+' Pkt.'}),b:'--k18'},
+      {id:'mood',n:f1(am),u:'/ 5',l:'Ø Stimmung',c:arrow(am,P(py&&py.mood[1],py&&avg(py.mood)),true,f1),b:'--k11'},
+      {id:'energy',n:f1(ae),u:'/ 5',l:'Ø Energie',c:arrow(ae,P(py&&py.energy[1],py&&avg(py.energy)),true,f1),b:'--k07'},
+      {id:'alcohol',n:dry,u:'%',l:'trockene Tage',c:arrow(dry,P(py&&py.alcN,py&&pct(py.dry,py.alcN)),true,function(x){return Math.round(x)+' Pkt.'}),b:'--k18'},
       {id:'water',n:pct(s.wy,s.wN),u:'%',l:'genug getrunken',c:arrow(pct(s.wy,s.wN),py&&py.wN?pct(py.wy,py.wN):null,true,function(x){return Math.round(x)+' Pkt.'}),b:'--k06'},
       {id:'smoke',n:sf,u:'%',l:'rauchfreie Tage',c:arrow(sf,py&&py.smN?pct(py.sf,py.smN):null,true,function(x){return Math.round(x)+' Pkt.'}),b:'--k06'},
-      {id:'migraine',n:s.mig,u:'Tage',l:'mit Kopfschmerzen',c:arrow(s.mig,py&&py.mig,false,function(x){return Math.round(x)}),b:'--k11'},
-      {id:'caffeine',n:caf,u:'mg',l:'Ø Koffein/Tag',c:arrow(caf,py&&Math.round(avg(py.caf)),false,function(x){return Math.round(x)+' mg'}),b:'--k12'},
-      {id:'travel',n:s.trav,u:'Tage',l:'unterwegs',c:arrow(s.trav,py&&py.trav,true,function(x){return Math.round(x)}),b:'--k07'}
+      {id:'migraine',n:s.mig,u:'Tage',l:'mit Kopfschmerzen',c:arrow(s.mig,P(py&&py.migN,py&&py.mig),false,function(x){return Math.round(x)}),b:'--k11'},
+      {id:'caffeine',n:caf,u:'mg',l:'Ø Koffein/Tag',c:arrow(caf,P(py&&py.caf[1],py&&Math.round(avg(py.caf))),false,function(x){return Math.round(x)+' mg'}),b:'--k12'},
+      {id:'travel',n:s.trav,u:'Tage',l:'unterwegs',c:arrow(s.trav,pTrav?py.trav:null,true,function(x){return Math.round(x)}),b:'--k07'}
     ].filter(function(k){return has(k.id)});
     var h='<h2 class="hd">Auf einen Blick <small>'+y+(y===CURY?' bis heute':'')+'</small></h2><div class="kpis">'+K.map(function(k,i){
       return '<button type="button" class="kpi" data-l="'+k.id+'" style="--kb:var('+k.b+');--r:'+((i%3)-1)*.9+'deg"><svg class="doodle" viewBox="0 0 48 48" aria-hidden="true">'+DOO[k.id]+'</svg><span class="n">'+k.n+' <small>'+k.u+'</small></span><span class="l">'+k.l+'</span>'+(k.c?'<span class="cmp">'+k.c+'</span>':'')+'</button>'}).join('')+'</div>';
@@ -958,8 +968,9 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
       var ord=Object.keys(TC).map(function(t){return [t,TC[t]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5), mx=ord.length?ord[0][1]:1;
       if(ord.length) boxes.push('<div class="box wob"><h3>Wann getschickt?</h3>'+ord.map(function(o){return hbar(esc(o[0]),o[1],mx,'var(--k08)',o[1]+' T.')}).join('')+
       '<p class="why">Häufigste Zusatzinfos an '+sd+' Tagen mit Tschick. DailyMind.</p></div>');}
+    var cmax=Math.max(1,Math.max.apply(null,C.map(function(c){return pct(c[0],c[1])})));
     if(has('migraine')&&has('caffeine')) boxes.push('<div class="box wob"><h3>Kopfschmerzen nach Koffein</h3>'+
-      ['unter 200 mg','200–399 mg','ab 400 mg'].map(function(lb,i){var p=pct(C[i][0],C[i][1]); return hbar(lb,p,60,'var('+['--k12','--k03','--k04'][i]+')',C[i][1]?p+' %':'–')}).join('')+
+      ['unter 200 mg','200–399 mg','ab 400 mg'].map(function(lb,i){var p=pct(C[i][0],C[i][1]); return hbar(lb,p,cmax,'var('+['--k12','--k03','--k04'][i]+')',C[i][1]?p+' %':'–')}).join('')+
       '<p class="why">Anteil der Tage mit Schmerz ab 1, je Koffeinmenge am selben Tag. KopfschmerzTracker + PegelTracker.</p></div>');
     if(has('mood')&&has('travel')) boxes.push('<div class="box wob"><h3>Unterwegs oder zu Hause?</h3>'+
       ['unterwegs','zu Hause'].map(function(lb,i){var a=avg(T[i]); return hbar(lb,a,5,scoreColor('mood',a),T[i][1]?f1(a):'–')}).join('')+
@@ -975,24 +986,26 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         for(var d=1;d<=dim(y,m);d++){var v=val('mood',y,m,d); if(v!==null){a[0]+=SCORE[v];a[1]++;}
           if(y-1>=MINY&&d<=dim(y-1,m)){var w=val('mood',y-1,m,d); if(w!==null){b[0]+=SCORE[w];b[1]++;}}}
         mm.push(a[1]?avg(a):null); pm.push(b[1]?avg(b):null);}
-      h+='<div class="sec box wob"><h3>Stimmung je Monat'+(y-1>=MINY?' · '+y+' gegen '+(y-1):'')+'</h3><div class="cols" style="--n:12">'+
+      var hasPm=pm.some(function(x){return x!==null});
+      h+='<div class="sec box wob"><h3>Stimmung je Monat'+(hasPm?' · '+y+' gegen '+(y-1):'')+'</h3><div class="cols" style="--n:12">'+
         mm.map(function(a,i){return '<div class="col">'+(a!==null?'<span class="b" style="height:'+(a/5*100)+'%;--f:'+scoreColor('mood',a)+'"></span>':'')+
           (pm[i]!==null?'<span class="pv" style="bottom:'+(pm[i]/5*100)+'%"></span>':'')+'</div>'}).join('')+'</div><div class="labs" style="--n:12">'+
         MSHORT.map(function(x){return '<span>'+x.charAt(0)+'</span>'}).join('')+'</div>'+
-        '<div class="keyl"><span><i></i>Ø '+y+'</span>'+(y-1>=MINY?'<span><i class="dt"></i>Ø '+(y-1)+'</span>':'')+'<span>Höhe = Ø Stimmung 1–5</span></div></div>';
+        '<div class="keyl"><span><i></i>Ø '+y+'</span>'+(hasPm?'<span><i class="dt"></i>Ø '+(y-1)+'</span>':'')+'<span>Höhe = Ø Stimmung 1–5</span></div></div>';
     }
-    if(py){
-      var R=[['Ø Stimmung',f1(avg(s.mood)),f1(avg(py.mood)),avg(s.mood)-avg(py.mood),true,'mood'],
-             ['Ø Energie',f1(avg(s.energy)),f1(avg(py.energy)),avg(s.energy)-avg(py.energy),true,'energy'],
-             ['trockene Tage',s.dry,py.dry,s.dry-py.dry,true,'alcohol'],
-             ['Standardgetränke',Math.round(s.drinks),Math.round(py.drinks),s.drinks-py.drinks,false,'alcohol'],
-             ['Tage genug getrunken',s.wy,py.wy,s.wy-py.wy,true,'water'],
-             ['rauchfreie Tage',s.sf,py.sf,s.sf-py.sf,true,'smoke'],
-             ['Tschick gesamt',Math.round(s.cigs),Math.round(py.cigs),s.cigs-py.cigs,false,'smoke'],
-             ['Kopfschmerztage',s.mig,py.mig,s.mig-py.mig,false,'migraine'],
-             ['Reisetage',s.trav,py.trav,s.trav-py.trav,true,'travel']].filter(function(r){return has(r[5])});
+    // Zeile nur, wenn beide Jahre Einträge haben (r[6] = Anzahl dieses Jahr, r[7] = Vorjahr)
+    var R=py?[['Ø Stimmung',f1(avg(s.mood)),f1(avg(py.mood)),avg(s.mood)-avg(py.mood),true,'mood',s.mood[1],py.mood[1]],
+             ['Ø Energie',f1(avg(s.energy)),f1(avg(py.energy)),avg(s.energy)-avg(py.energy),true,'energy',s.energy[1],py.energy[1]],
+             ['trockene Tage',s.dry,py.dry,s.dry-py.dry,true,'alcohol',s.alcN,py.alcN],
+             ['Standardgetränke',Math.round(s.drinks),Math.round(py.drinks),s.drinks-py.drinks,false,'alcohol',s.alcN,py.alcN],
+             ['Tage genug getrunken',s.wy,py.wy,s.wy-py.wy,true,'water',s.wN,py.wN],
+             ['rauchfreie Tage',s.sf,py.sf,s.sf-py.sf,true,'smoke',s.smN,py.smN],
+             ['Tschick gesamt',Math.round(s.cigs),Math.round(py.cigs),s.cigs-py.cigs,false,'smoke',s.smN,py.smN],
+             ['Kopfschmerztage',s.mig,py.mig,s.mig-py.mig,false,'migraine',s.migN,py.migN],
+             ['Reisetage',s.trav,py.trav,s.trav-py.trav,true,'travel',1,pTrav]].filter(function(r){return has(r[5])&&r[6]&&r[7]}):[];
+    if(R.length){
       h+='<div class="sec box wob"><h3>'+y+' gegen '+(y-1)+'</h3><div class="yoy"><div class="r h"><span></span><span>'+y+'</span><span>'+(y-1)+'</span><span></span></div>'+
-        R.map(function(r){var g=r[4]?r[3]>0:r[3]<0, eq=Math.abs(r[3])<.05; return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span><span class="'+(eq?'':g?'up':'dn')+'" aria-label="'+(eq?'gleich':g?'besser':'schlechter')+'">'+(eq?'=':r[3]>0?'↑':'↓')+'</span></div>'}).join('')+
+        R.map(function(r){var g=r[4]?r[3]>0:r[3]<0, eq=String(r[1])===String(r[2]); return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span><span class="'+(eq?'':g?'up':'dn')+'" aria-label="'+(eq?'gleich':g?'besser':'schlechter')+'">'+(eq?'=':r[3]>0?'↑':'↓')+'</span></div>'}).join('')+
         '</div><p class="why">'+(y===CURY?y+' zählt bis heute, ':'')+(y-1)+' das ganze Jahr. Grün = besser, Rot = schlechter.</p></div>';
     }
     h+='<div class="sec"><h2 class="hd">Alle Ebenen</h2><div class="ov">'+V.map(function(id){var l=L(id),k=counts(id);
@@ -1009,7 +1022,11 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
       '<div><span class="nm">'+l.name+'</span><span class="s">aus '+(SOURCES[l.src].label||l.src)+'</span></div>'+
       '<div class="ord"><button data-up="'+id+'" aria-label="'+l.name+' nach oben"'+(i===0?' disabled':'')+' type="button"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button data-dn="'+id+'" aria-label="'+l.name+' nach unten"'+(i===A.length-1?' disabled':'')+' type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></div>'}).join(''):'<p class="none">Noch keine Ebene mit Daten.</p>';
     $('cutset').hidden=$('cuthint').hidden=!(avail('alcohol')||avail('caffeine')); $('cut').value=String(state.cutoff);
-    $('missing').innerHTML=miss.length?'<b>Noch ohne Daten:</b> '+miss.map(function(l){return l.name+' ('+(SOURCES[l.src].label||l.src)+')'}).join(', ')+'. Diese Ebenen erscheinen automatisch, sobald es dort Einträge gibt.':'';
+    // Ohne Zugang zur Quell-App anders erklären als „noch keine Einträge“
+    var noAcc=miss.filter(function(l){return SRC[l.src]&&SRC[l.src]!=='ok'}), noDat=miss.filter(function(l){return noAcc.indexOf(l)<0});
+    var bySrc={}; noAcc.forEach(function(l){var k=SOURCES[l.src].label||l.src; (bySrc[k]=bySrc[k]||[]).push(l.name)});
+    $('missing').innerHTML=(noDat.length?'<b>Noch ohne Daten:</b> '+noDat.map(function(l){return l.name+' ('+(SOURCES[l.src].label||l.src)+')'}).join(', ')+'. Diese Ebenen erscheinen automatisch, sobald es dort Einträge gibt.':'')+
+      (noAcc.length?(noDat.length?'<br>':'')+'<b>Kein Zugang:</b> '+Object.keys(bySrc).map(function(k){return bySrc[k].join(', ')+' ('+k+')'}).join(', ')+'. Den Zugang zur Quell-App vergibt dein Admin.':'');
   }
   var MOB=matchMedia('(max-width: 767.98px)');
   /* Jahreszahl überall gleich halten: Jahresleiste, Profil, Titel und Hinweis */
@@ -1047,7 +1064,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
   $('v-ov').addEventListener('keydown',function(e){var a=e.target.closest('article'); if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); state.layer=a.dataset.l; saveUi(); show('jahr');}});
   $('list').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; var o=state.order,i,j,A=o.filter(avail);
     if(b.dataset.up||b.dataset.dn){var id=b.dataset.up||b.dataset.dn, k=A.indexOf(id), t=A[k+(b.dataset.up?-1:1)]; i=o.indexOf(id); j=o.indexOf(t); o[i]=t; o[j]=id;}
-    else if(b.dataset.t){var id2=b.dataset.t; if(state.on[id2]&&vis().length===1) return; state.on[id2]=state.on[id2]?0:1;}
+    else if(b.dataset.t){var id2=b.dataset.t; if(state.on[id2]&&vis().length===1){var m=$('ebmsg'); m.hidden=false; clearTimeout(m._t); m._t=setTimeout(function(){m.hidden=true},2500); return;} state.on[id2]=state.on[id2]?0:1;}
     saveSettings(); renderEb();});
   /* Handy-Leiste unten: gleiche Ansichten wie die Reiter, dazu Profil */
   $('tabbar').addEventListener('click',function(e){var b=e.target.closest('button[data-v]'); if(!b) return; var same=b.dataset.v===state.view; show(b.dataset.v); saveUi(); if(!same) scrollTo(0,0);});
@@ -1083,6 +1100,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
       IDS.forEach(function(id){state.on[id]=ls.indexOf(id)>=0?1:0});
       if(!ls.length) IDS.forEach(function(id){state.on[id]=1});
       if(row.day_cutoff_hour!==undefined&&row.day_cutoff_hour!==null) state.cutoff=row.day_cutoff_hour;},
+    access:function(s){SRC=s||{};},
     data:function(d){D=d; buildPegel();
       var ys=[CURY]; Object.keys(D.dm).concat(Object.keys(D.ml),Object.keys(PG)).forEach(function(k){ys.push(+k.slice(0,4))});
       D.trips.forEach(function(t){if(t.start) ys.push(+t.start.slice(0,4))});
@@ -1171,14 +1189,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
           }
         });
 
-        let session = null;
-        try { ({ data: { session } } = await withTimeout(this.sb.auth.getSession(), 10000)); }
-        catch (e) { this.bootFailed(); return; }
-        if (this.view !== 'loading' || this.booted) return;
-        this.booted = true;
-        if (session && this.authMode !== 'recover') { this.user = session.user; await this.checkAccess(); }
-        else if (this.authMode !== 'recover') this.view = 'auth';
-
+        // Listener zuerst: auch wenn der Start-Wächter übernimmt oder die Zugangsprüfung dauert
         window.addEventListener('storage', e => {
           if (e.key !== 'overall-theme' || !e.newValue) return;
           this.dark = e.newValue === 'dark';
@@ -1192,6 +1203,14 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
           this.loadAll();
         });
         window.addEventListener('beforeunload', () => { if (this.saveState === 'pending') this.save(); });
+
+        let session = null;
+        try { ({ data: { session } } = await withTimeout(this.sb.auth.getSession(), 10000)); }
+        catch (e) { this.bootFailed(); return; }
+        if (this.view !== 'loading' || this.booted) return;
+        this.booted = true;
+        if (session && this.authMode !== 'recover') { this.user = session.user; await this.checkAccess(); }
+        else if (this.authMode !== 'recover') this.view = 'auth';
       },
 
       async bootWatch() {
@@ -1212,6 +1231,8 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 
       reset() {
         this.user = null; this.pixDays = 0; this.menuOpen = false; this.started = false; this.src = {};
+        // Sync-Stand gehört zum alten Konto
+        clearTimeout(this.saveTimer); this.pendingRow = null; this.saveState = 'idle'; this.lastSync = null; this.offlineNote = '';
         this.me = { name: '', initials: '', color: AVATAR_COLORS[0], photo: null, role: null };
         YIP.reset();
         this.form.password = ''; this.switchAuth('login'); this.view = 'auth';
@@ -1317,7 +1338,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         if (!c) return;
         this.src = c.src || {};
         this.lastSync = c.at ? new Date(c.at) : null;
-        YIP.settings(c.settings);
+        YIP.access(this.src); YIP.settings(c.settings);
         YIP.data(c.data);
         YIP.render();
         this.pixDays = YIP.daysWithData();
@@ -1360,7 +1381,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
           // Wartet noch eine Änderung, gilt die lokale Version
           const pending = this.readQueue().settings || this.pendingRow;
           const eff = pending || settings;
-          YIP.settings(eff); YIP.data(d); YIP.render(); this.pixDays = YIP.daysWithData();
+          YIP.access(src); YIP.settings(eff); YIP.data(d); YIP.render(); this.pixDays = YIP.daysWithData();
           try { localStorage.setItem(this.cacheKey(), JSON.stringify({ at: Date.now(), src, settings: eff, data: d, days: YIP.daysWithData() })); } catch (_) {}
         } catch (e) {
           if (isOffline(e)) { this.saveState = 'offline'; this.offlineNote = 'Offline: Du siehst den Stand vom ' + (this.lastSync ? this.lastSync.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : 'letzten Besuch') + '.'; }
