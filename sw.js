@@ -3,7 +3,7 @@
    - Bibliotheken und Schriften: aus dem Speicher
    - Supabase-Anfragen werden NICHT gespeichert (Daten der anderen Apps bleiben privat).
      Den letzten Stand fürs Offline-Anzeigen hält die App selbst (localStorage, je Konto). */
-const P="yearinpixels-",V=P+"v9";
+const P="yearinpixels-",V=P+"v10";
 const CORE=['./','index.html','/shared/ios-nav.js','manifest.json','icon.svg','icon.png','apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/favicon-32.png'];
 const EXTRA=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js","https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"];
 const CDN=/cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com/;
@@ -22,7 +22,7 @@ async function handle(r,s){
   const nav=r.mode==='navigate';
   const hit=await c.match(r,{ignoreSearch:nav});
   // Eigene Dateien am HTTP-Cache des Browsers vorbei holen (GitHub Pages hält sie sonst bis zu 10 min alt)
-  const net=()=>fetch(s==='nf'?new Request(r,{cache:'no-cache'}):r).then(async res=>{if(res.ok||res.type==='opaque')await c.put(r,res.clone());return res;});
+  const net=()=>fetch(s==='nf'?new Request(r,{cache:'no-cache'}):r).then(async res=>{if(res.ok||res.type==='opaque'){try{await c.put(r,res.clone());}catch(_){}}return res;});
   if(s==='cf')return hit||net();
   try{return await Promise.race([net(),new Promise((_,j)=>setTimeout(j,4000))]);}
   catch(_){return hit||(nav?await c.match('index.html'):null)||Response.error();}

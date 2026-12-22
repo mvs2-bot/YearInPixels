@@ -1210,7 +1210,11 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         if (this.view !== 'loading' || this.booted) return;
         this.booted = true;
         if (session && this.authMode !== 'recover') { this.user = session.user; await this.checkAccess(); }
-        else if (this.authMode !== 'recover') this.view = 'auth';
+        else if (this.authMode !== 'recover') {
+          this.view = 'auth';
+          // In einer anderen App abgemeldet (gemeinsame Sitzung): auch hier aufräumen
+          try { if (!localStorage.getItem(this.sb.auth.storageKey)) this.dropCache(); } catch (_) {}
+        }
       },
 
       async bootWatch() {
@@ -1229,7 +1233,12 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         this.bootFail = true;
       },
 
+      // Gespeicherte Daten dieses Browsers löschen (Abmelden). Nicht gesendete Einstellungen bleiben in der Warteschlange.
+      dropCache() {
+        try { Object.keys(localStorage).filter(k => /^yearinpixels-(cache|me|access)-/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (_) {}
+      },
       reset() {
+        this.dropCache();
         this.user = null; this.pixDays = 0; this.menuOpen = false; this.started = false; this.src = {};
         // Sync-Stand gehört zum alten Konto
         clearTimeout(this.saveTimer); this.pendingRow = null; this.saveState = 'idle'; this.lastSync = null; this.offlineNote = '';
@@ -1325,7 +1334,11 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
       },
       async signOut() {
         if (this.saveState === 'pending') await this.save();
-        await this.sb.auth.signOut();
+        // Ohne Netz scheitert das Abmelden am Server (auch scope 'local'): dann die Sitzung auf diesem Gerät selbst entfernen
+        let error;
+        try { ({ error } = await withTimeout(this.sb.auth.signOut(), 6000)); } catch (e) { error = e; }
+        if (error) { try { localStorage.removeItem(this.sb.auth.storageKey); } catch (_) {} }
+        if (this.view !== 'auth') this.reset();
       },
 
       // ------------------------------------------------------------
@@ -1422,6 +1435,7 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         if (!this.pendingRow) return;
         const row = { user_id: this.user.id, ...this.pendingRow };
         this.pendingRow = null;
+        if (this.readQueue().settings) this.writeQueue({ settings: row });   // ältere wartende Fassung ersetzen
         this.saveState = 'saving';
         if (await this.send(row)) { if (this.saveState === 'saving') this.saveState = 'saved'; }
       },
@@ -1432,7 +1446,8 @@ body{min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
           else { console.error(error); this.saveState = 'error'; }
           return false;
         }
-        const q = this.readQueue(); if (q.settings && q.settings === row) this.writeQueue({}); else if (q.settings) { delete q.settings; this.writeQueue(q); }
+        // Nur die gesendete Fassung entfernen, nicht eine inzwischen neuere
+        if (JSON.stringify(this.readQueue().settings) === JSON.stringify(row)) this.writeQueue({});
         this.lastSync = new Date();
         return true;
       },
