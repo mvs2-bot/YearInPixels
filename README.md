@@ -12,7 +12,7 @@ URL: https://mvs2-bot.github.io/YearInPixels/
 | --- | --- |
 | `index.html` | die komplette App: HTML, eigenes CSS, Alpine.js und supabase-js über CDN |
 | `manifest.json`, `sw.js` | installierbar, App-Hülle offline verfügbar |
-| `icon.svg`, `icon.png`, `apple-touch-icon.png`, `icons/` | App-Icon: bunte Pixel im Schachbrett auf Beige mit Langschatten, maskable und Favicon |
+| `icon.svg`, `icon.png`, `apple-touch-icon.png`, `icons/` | App-Icon: bunte Pixel im Schachbrett auf Oliv mit Langschatten, maskable und Favicon |
 | `/shared/ios-nav.js` | zentral aus `mvs2-bot.github.io` geladen (Zurück/Neu laden in der iOS-Web-App) |
 | Datenbank | Migration `20261104090000_yearinpixels_core` im Repo `supabase-core` |
 
